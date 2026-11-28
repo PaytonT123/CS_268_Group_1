@@ -26,6 +26,7 @@
                 <button type="submit" class="login-button" value="login">Log In</button>
             </form>
 
+            <a class="home-button" href="signup.php">Click here to Sign-Up!</a>
             <a class="home-button" href="ProjectHome.html">Back to Home</a>
         </section>
     </main>
@@ -37,7 +38,7 @@
     error_reporting(E_ALL);
 
     if(empty($_POST['email']) || empty($_POST['password'])){
-        die("<script>alert('Please enter the username and password!');</script>");
+        die("<script>alert('Please enter your email and password!');</script>");
     } 
     $email = $_POST['email'];
     $password = $_POST['password'];
@@ -56,7 +57,7 @@
         header("Location: userDashboard.html");
     } else {
         echo $result;
-        echo "<script>alert(Cannot match the username and the password you provided!);</script>";
+        echo "<script>alert(Cannot match the email and the password you provided!);</script>";
     }
 
 ?>
