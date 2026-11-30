@@ -112,7 +112,7 @@ else {
 
 
 // create table to hold appointments information
-$sql = "CREATE TABLE appointments (appointment_id INT NOT NULL PRIMARY KEY AUTO_INCREMENT, client_id INT NOT NULL, appointment_date DATE NOT NULL, appointment_duration INT NOT NULL, appointment_start TIME NOT NULL, appointment_end TIME, FOREIGN KEY (client_id) REFERENCES client_accounts(client_id));";
+$sql = "CREATE TABLE appointments (appointment_id INT NOT NULL PRIMARY KEY AUTO_INCREMENT, client_id INT NOT NULL, appointment_type varchar(50) NOT NULL, appointment_date DATE NOT NULL, appointment_duration INT NOT NULL, appointment_start TIME NOT NULL, appointment_end TIME, FOREIGN KEY (client_id) REFERENCES client_accounts(client_id));";
 
 if ($conn->query($sql) === TRUE) {
     echo "Appointments Table created successfully"."<br>";
@@ -121,13 +121,14 @@ else {
     echo "Error creating table: " . $conn->error."<br>";
 }
 // test data: create example appointment data and insert it into the appointments table
+$appointment_type = 'Goal-Setting Session';
 $appointment_date = '2027-02-01';
 $appointment_duration = 60;
 $appointment_start = '10:00:00';
 // $appointment_duration_seconds = SEC_TO_TIME($appointment_duration*60);
 // ADDTIME($appointment_start, $appointment_duration_seconds))";
 
-$sql = "INSERT INTO appointments(client_id, appointment_date, appointment_duration, appointment_start, appointment_end) VALUES ('$user_id', '$appointment_date', '$appointment_duration', '$appointment_start', ADDTIME('$appointment_start', SEC_TO_TIME($appointment_duration*60)))";
+$sql = "INSERT INTO appointments(client_id, appointment_type, appointment_date, appointment_duration, appointment_start, appointment_end) VALUES ('$user_id', '$appointment_type', '$appointment_date', '$appointment_duration', '$appointment_start', ADDTIME('$appointment_start', SEC_TO_TIME($appointment_duration*60)))";
 $result = $conn->query($sql);
 
 if ($result) {
