@@ -25,12 +25,12 @@ body {
 
 header {
     background-color: #172554;
-    color: white;
+    color: goldenrod;
     grid-area: head;
     display: flex;
     align-items: center;
     padding: 0 40px;
-    font-size: 32px;
+    font-size: 40px;
     font-weight: bold;
     letter-spacing: 0.5px;
 }
