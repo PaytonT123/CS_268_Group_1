@@ -7,12 +7,14 @@
     /*I removed the 100% width and height so that the padding doesn't cause overflow and the main didn't extend past the footer*/
 }
 #dashboard_grid > div {
-    background-color: cornflowerblue;
+    background-color: blanchedalmond;
     padding: 40px;
     border-radius: 20px;
+    border: 3px solid goldenrod;
 }
-.option_button > h3 {
-    background-color: bisque;
+.option_button > h2 {
+    background-color: blanchedalmond;
+    color: goldenrod;
     padding: 10px;
     border-radius: 5px;
 }
@@ -43,8 +45,17 @@
     font: inherit;
     text-align: left;
 }
-.logout_option button > h3 {
-    background-color: bisque;
+.logout_option button > h2 {
+    background-color: blanchedalmond;
+    color: goldenrod;
     padding: 10px;
     border-radius: 5px;
+}
+
+a{
+    color: goldenrod;
+}
+
+a p{
+    color: black;
 }
