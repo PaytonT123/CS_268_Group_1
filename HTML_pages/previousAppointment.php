@@ -72,9 +72,9 @@
             <article class="appointment-card">
                 <div class="appointment-details">
                     <h3><?= $appointment_info['appointment_type'] ?></h3> 
-                    <p><strong>Date:</strong><?= $appointment_info['appointment_date'] ?></p>
-                    <p><strong>Time:</strong><?= $appointment_info['appointment_start'] ?></p>
-                    <p><strong>Duration:</strong><?= $appointment_info['appointment_duration'] ?> minutes</p>
+                    <p><strong>Date: </strong><?= $appointment_info['appointment_date'] ?></p>
+                    <p><strong>Time: </strong><?= $appointment_info['appointment_start'] ?></p>
+                    <p><strong>Duration: </strong><?= $appointment_info['appointment_duration'] ?> minutes</p>
                 </div>
                 <span class="appointment-status">Completed</span>
             </article>
