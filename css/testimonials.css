@@ -2,17 +2,20 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-gap: 20px;
-    background-color: white;
+    background-color: white; /*was white*/
     padding: 10px; /*How do I get it so the padding here doesn't make the lower auto divs overfill?*/
     /*I removed the 100% width and height so that the padding doesn't cause overflow and the main didn't extend past the footer*/
 }
 #testimony_grid > div {
-    background-color: cornflowerblue;
-    padding: 40px;
+    background-color: blanchedalmond;
+    border: 3px solid goldenrod;
+    padding: 30px;
     border-radius: 20px;
+    box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.2);
 }
-.testimony > h3 {
-    background-color: bisque;
+.testimony > h2 {
+    background-color: blanchedalmond;
+    color: goldenrod;
     padding: 10px;
     border-radius: 5px;
 }
