@@ -37,29 +37,31 @@
     ini_set('display_startup_errors', 1);
     error_reporting(E_ALL);
 
-    if(empty($_POST['email']) || empty($_POST['password'])){
-        die("<script>alert('Please enter your email and password!');</script>");
-    } 
-    $email = $_POST['email'];
-    $password = $_POST['password'];
+    // Only run when the form was actually submitted
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    $email = htmlspecialchars($email);
+        if(empty($_POST['email']) || empty($_POST['password'])){
+            die("<script>alert('Please enter your email and password!');</script>");
+        }
+        $email = $_POST['email'];
+        $password = $_POST['password'];
 
-    $password = htmlspecialchars($password);
+        $email = htmlspecialchars($email);
+        $password = htmlspecialchars($password);
 
-    $result = check_user($email, $password);
+        $result = check_user($email, $password);
 
-    if($result===true){
-        session_start();
-        $_SESSION["login"] = true;
-        $_SESSION["email"] = $email;
+        if($result===true){
+            session_start();
+            $_SESSION["login"] = true;
+            $_SESSION["email"] = $email;
 
-        header("Location: userDashboard.html");
-    } else {
-        echo $result;
-        echo "<script>alert(Cannot match the email and the password you provided!);</script>";
+            header("Location: userDashboard.html");
+        } else {
+            echo $result;
+            echo "<script>alert('Cannot match the email and the password you provided!');</script>";
+        }
     }
-
 ?>
 
 </html>
