@@ -37,7 +37,6 @@
     ini_set('display_startup_errors', 1);
     error_reporting(E_ALL);
 
-    // Only run when the form was actually submitted
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if(empty($_POST['email']) || empty($_POST['password'])){
