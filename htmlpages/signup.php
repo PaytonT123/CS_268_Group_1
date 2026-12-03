@@ -1,5 +1,5 @@
 <html>
-    <?php include "../backend/signupFunctions.php";?>
+    <?php include "../backend/signupfunctions.php";?>
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up | DKT Empowerment Solutions</title>
@@ -32,7 +32,7 @@
             </form>
 
             <a class="home-button" href="login.php">Already have an account?<br>Click here to Log-in!</a>
-            <a class="home-button" href="ProjectHome.html">Back to Home</a>
+            <a class="home-button" href="projecthome.html">Back to Home</a>
         </section>
     </main>
 </body>
@@ -64,7 +64,7 @@
             $_SESSION["login"] = true;
             $_SESSION["email"] = $email;
 
-            header("Location: userDashboard.html");
+            header("Location: userdashboard.html");
         } else {
             echo $result;
             echo "<script>alert('Error in creating account!');</script>";

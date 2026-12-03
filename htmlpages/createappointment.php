@@ -2,7 +2,7 @@
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Create Appointment | DKT Empowerment Solutions</title>
-    <link rel="stylesheet" href="../css/createAppointment.css">
+    <link rel="stylesheet" href="../css/createappointment.css">
 </head>
 <body class="login-page">
     <main class="login-container">
@@ -10,7 +10,7 @@
             <h1>DKT Empowerment Solutions</h1>
             <h2>Schedule an Appointment!</h2>
 
-            <form action="createAppointment.php" method="post">
+            <form action="createappointment.php" method="post">
                 <div class="form-group">
                     <label for="type_of">Personal Coaching Session</label>
                     <input type="radio" id="type_of" name="type_of" value="Personal Coaching Session" required>
@@ -38,8 +38,8 @@
                 <button type="submit" class="login-button" value="createAppointment">Create Appointment</button>
             </form>
 
-            <a class="home-button" href="userDashboard.html">Back to Dashboard</a>
-            <a class="home-button" href="ProjectHome.html">Back to Home</a>
+            <a class="home-button" href="userdashboard.html">Back to Dashboard</a>
+            <a class="home-button" href="projecthome.html">Back to Home</a>
         </section>
     </main>
 </body>

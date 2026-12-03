@@ -1,5 +1,5 @@
 <html>
-    <?php include "../backend/loginFunctions.php";?>
+    <?php include "../backend/loginfunctions.php";?>
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Log In | DKT Empowerment Solutions</title>
@@ -27,7 +27,7 @@
             </form>
 
             <a class="home-button" href="signup.php">Click here to Sign-Up!</a>
-            <a class="home-button" href="ProjectHome.html">Back to Home</a>
+            <a class="home-button" href="projecthome.html">Back to Home</a>
         </section>
     </main>
 </body>
@@ -55,7 +55,7 @@
             $_SESSION["login"] = true;
             $_SESSION["email"] = $email;
 
-            header("Location: userDashboard.html");
+            header("Location: userdashboard.html");
         } else {
             echo $result;
             echo "<script>alert('Cannot match the email and the password you provided!');</script>";

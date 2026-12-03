@@ -144,7 +144,7 @@ echo "Create Database and Table successfully"."<br>";
 $conn->close(); 
 ?> 
 
-<a href="login.php">Link back to login page</a>
+<a href="../htmlpages/login.php">Link back to login page</a>
 
 </body>
 </html>

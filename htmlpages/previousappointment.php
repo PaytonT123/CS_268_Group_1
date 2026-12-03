@@ -56,7 +56,7 @@
 <html>
 <head>
     <title>Previous Appointments | DKT Empowerment Solutions</title>
-    <link rel="stylesheet" href="../css/previousAppointments.css">
+    <link rel="stylesheet" href="../css/previousappointments.css">
 </head>
 <body class="appointments-page">
     <main class="appointments-container">
@@ -104,8 +104,8 @@
         <p class="sample-note">Note: These are just examples.</p>
 
         <div class="page-links">
-            <a class="page-button secondary-button" href="userDashboard.html">Back to Dashboard</a>
-            <a class="page-button" href="ProjectHome.html">Back to Home</a>
+            <a class="page-button secondary-button" href="userdashboard.html">Back to Dashboard</a>
+            <a class="page-button" href="projecthome.html">Back to Home</a>
         </div>
     </main>
 </body>
