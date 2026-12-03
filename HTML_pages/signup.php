@@ -42,33 +42,34 @@
     ini_set('display_startup_errors', 1);
     error_reporting(E_ALL);
 
-    if(empty($_POST['email']) || empty($_POST['password1']) || empty($_POST['password1'])){
-        die("<script>alert('Please enter an email and password!');</script>");
-    } 
-    if(($_POST['password1']) != $_POST['password2']){
-        die("<script>alert('Passwords do not match!');</script>");
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+        if(empty($_POST['email']) || empty($_POST['password1']) || empty($_POST['password2'])){
+            die("<script>alert('Please enter an email and password!');</script>");
+        }
+        if($_POST['password1'] != $_POST['password2']){
+            die("<script>alert('Passwords do not match!');</script>");
+        }
+
+        $email = $_POST['email'];
+        $password = $_POST['password1'];
+
+        $email = htmlspecialchars($email);
+        $password = htmlspecialchars($password);
+
+        $result = make_user($email, $password);
+
+        if($result===true){
+            session_start();
+            $_SESSION["login"] = true;
+            $_SESSION["email"] = $email;
+
+            header("Location: userDashboard.html");
+        } else {
+            echo $result;
+            echo "<script>alert('Error in creating account!');</script>";
+        }
     }
-
-    $email = $_POST['email'];
-    $password = $_POST['password1'];
-
-    $email = htmlspecialchars($email);
-
-    $password = htmlspecialchars($password);
-
-    $result = make_user($email, $password);
-
-    if($result===true){
-        session_start();
-        $_SESSION["login"] = true;
-        $_SESSION["email"] = $email;
-
-        header("Location: userDashboard.html");
-    } else {
-        echo $result;
-        echo "<script>alert('Error in creating account!');</script>";
-    }
-
 ?>
 
 </html>
