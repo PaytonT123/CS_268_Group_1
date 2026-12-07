@@ -59,3 +59,31 @@ a{
 a p{
     color: black;
 }
+
+.btn-card {
+    display: inline-block; /* Allows padding, width, and height like a button */
+    text-decoration: none; /* Removes the default link underline */
+    padding: 16px 24px;
+    border-radius: 6px;
+    text-align: center;
+
+    /* Add these resets for <button> elements */
+    background-color: transparent; /* Or your desired card background color */
+    border: none;                  /* Or your desired card border */
+    font-family: inherit;          /* Browsers force system fonts on buttons otherwise */
+    cursor: pointer;
+}
+
+.btn-title {
+    display: block; /* Forces onto its own line like an h2 */
+    font-size: 30px;
+    font-weight: bold;
+    margin: 6px;
+    color: inherit;
+}
+
+.btn-desc {
+    display: block; /* Forces onto its own line like a p */
+    font-size: 20px;
+    color: inherit;
+}
