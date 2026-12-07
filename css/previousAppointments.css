@@ -133,5 +133,6 @@
         align-items: flex-start;
         flex-direction: column;
         padding: 20px;
+        gap: 15px;
     }
 }

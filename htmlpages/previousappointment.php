@@ -40,15 +40,16 @@
     $sql->bind_param("i", $_SESSION['client_id']);
     $sql->execute();
     $result = $sql->get_result();
-    $appointment_info = $result->fetch_assoc();
+    $appointment_info = $result->fetch_all(MYSQLI_ASSOC);
 
-    $date = DateTime::createFromFormat('Y-m-d', $appointment_info['appointment_date']); //converts date format from "YYYY-MM-DD" to "Month Day-th, Year"
-    $appointment_info['appointment_date'] = $date->format('F jS, Y');
+    for ($i = 0; $i < count($appointment_info); $i++) {
+        $date = DateTime::createFromFormat('Y-m-d', $appointment_info[$i]['appointment_date']); //converts date format from "YYYY-MM-DD" to "Month Day-th, Year"
+        $appointment_info[$i]['appointment_date'] = $date->format('F jS, Y');
+    }
 
-    $appointment_info['appointment_start'] = date('g:i a', strtotime($appointment_info['appointment_start'])); //converts time from "00:00:00" to "00:00 am/pm"
-
-    //  for the loops (`for` loops) use one loop here to make variables "$appointment_info_#" based on # of appts 
-    //     OR make array to hold all sql query results and then just loop through those in html to create cards.
+    for ($i = 0; $i < count($appointment_info); $i++) {
+        $appointment_info[$i]['appointment_start'] = date('g:i a', strtotime($appointment_info[$i]['appointment_start'])); //converts time from "00:00:00" to "00:00 am/pm"
+    }
 
 ?>
 
@@ -67,19 +68,43 @@
         </header>
 
         <section class="appointment-list" aria-label="Appointment history">
-            <!-- next step: access info from database to test input into one "card" --DONE!
-                Now, try for or while loop to create cards for all previous appointments....-->
-            <article class="appointment-card">
-                <div class="appointment-details">
-                    <h3><?= $appointment_info['appointment_type'] ?></h3> 
-                    <p><strong>Date: </strong><?= $appointment_info['appointment_date'] ?></p>
-                    <p><strong>Time: </strong><?= $appointment_info['appointment_start'] ?></p>
-                    <p><strong>Duration: </strong><?= $appointment_info['appointment_duration'] ?> minutes</p>
-                </div>
-                <span class="appointment-status">Completed</span>
-            </article>
 
-        <!-- These are sample entries for the page layout. Replace them with real appointment details. -->
+        </section>
+
+    </main>
+</body>
+
+<?php
+    foreach ($appointment_info as $appointment) {
+        echo '<article class="appointment-card">';
+        echo '<div class="appointment-details">';
+        echo '<h3>' . htmlspecialchars($appointment['appointment_type']) . '</h3>';
+        echo '<p><strong>Date: </strong>' . htmlspecialchars($appointment['appointment_date']) . '</p>';
+        echo '<p><strong>Time: </strong>' . htmlspecialchars($appointment['appointment_start']) . '</p>';
+        echo '<p><strong>Duration: </strong>' . htmlspecialchars($appointment['appointment_duration']) . ' minutes</p>';
+        echo '</div>';
+        echo '<span class="appointment-status">Completed</span>';
+        echo '</article>';
+    }
+?>
+
+<script>
+
+</script>
+
+<body>
+    <main>
+        <div class="page-links">
+                <a class="page-button secondary-button" href="userdashboard.html">Back to Dashboard</a>
+                <a class="page-button" href="projecthome.html">Back to Home</a>
+        </div>
+    </main>
+</body>
+
+</html>
+
+
+<!-- These are sample entries for the page layout. Replace them with real appointment details.
             <article class="appointment-card">
                 <div class="appointment-details">
                     <h3>Goal-Setting Session</h3>
@@ -98,15 +123,4 @@
                     <p><strong>Coach:</strong> DKT Empowerment Solutions</p>
                 </div>
                 <span class="appointment-status">Completed</span>
-            </article>
-        </section>
-
-        <p class="sample-note">Note: These are just examples.</p>
-
-        <div class="page-links">
-            <a class="page-button secondary-button" href="userdashboard.html">Back to Dashboard</a>
-            <a class="page-button" href="projecthome.html">Back to Home</a>
-        </div>
-    </main>
-</body>
-</html>
+            </article> -->
