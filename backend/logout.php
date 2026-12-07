@@ -9,7 +9,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     session_destroy(); 
 
     // Redirect back to login page
-    header("Location: login.php");
+    header("Location: ../htmlpages/login.php");
     exit;
 }
 ?>
