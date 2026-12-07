@@ -53,8 +53,9 @@
 
 ?>
 
-<html>
+<html lang="en">
 <head>
+    <meta charset="utf-8">
     <title>Previous Appointments | DKT Empowerment Solutions</title>
     <link rel="stylesheet" href="../css/previousappointments.css">
 </head>
