@@ -26,30 +26,38 @@
             </nav>
 
             <section id="dashboard_grid">
-                <div class="option_button logout_option"> <a href="createappointment.php">
-                    <button type="button">
-                        <h2>Schedule New Appointment</h2>
-                        <p>Click here to schedule a new appointment!</p>
-                    </button>
-                </a></div>
-                <div class="option_button logout_option"> <a href="previousappointment.php">
-                    <button type="button">
-                        <h2>View Appointment History</h2>
-                        <p>Click here to view your appointment history!</p>
-                    </button>
-                </a></div>
-                
-                <div class="option_button logout_option"> <a href="accountsettings.php">
-                    <button type="button">
-                        <h2>Account Settings</h2>
-                        <p>Click here to view or update your account information!</p>
-                    </button>
-                </a></div>
                 <div class="option_button logout_option">
+                    <a href="createappointment.php" class="btn-card">
+                        <span class="btn-title">Schedule New Appointment<br><br></span>
+                        <span class="btn-desc">Click here to schedule a new appointment!</span>
+                    </a>
+                </div>
+                <div class="option_button logout_option">
+                    <a href="previousappointment.php" class="btn-card">
+                        <span class="btn-title">View Appointment History<br><br></span>
+                        <span class="btn-desc">Click here to view your appointment history!</span>
+                    </a>
+                </div>
+                <div class="option_button logout_option">
+                    <a href="accountsettings.php" class="btn-card">
+                        <span class="btn-title">Account Settings<br><br></span>
+                        <span class="btn-desc">Click here to view or update your account information!</span>
+                    </a>
+                </div>
+                <div class="option_button logout_option">
+                    <form action="../backend/logout.php" method="POST">
+                        <button type="submit" class="btn-card">
+                            <span class="btn-title">Log Out<br><br></span>
+                            <span class="btn-desc">Click here to log out of your account!</span>
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- <div class="option_button logout_option">
                     <form action="../backend/logout.php" method="POST">
                         <button type="submit"><h2>Log Out</h2><p>Click here to log out of your account!</p></button>
                     </form>
-                </div>
+                </div> -->
             </section>
 
             <footer>
