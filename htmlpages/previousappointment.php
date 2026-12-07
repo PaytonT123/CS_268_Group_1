@@ -12,9 +12,6 @@
             </script>');
     }
 
-    //$_SESSION['email']='changed'; --> changes session variable, but does it actually disrupt the users connection to the database.
-    // session test statement: echo "Username2: ".$_SESSION['email']; 
-
     $servername = "localhost";
     $db_username = "root";
     $db_password = "";
