@@ -53,8 +53,9 @@
     session_start();
 
     if(!isset($_SESSION["login"])) {
-            die("<script>alert('You did not log in!');</script>");
-        }
+        die("<script>alert('You did not log in!');</script>");
+        header("Location: login.php");
+    }
 
     $servername = "localhost";
     $db_username = "root";

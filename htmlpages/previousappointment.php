@@ -7,8 +7,9 @@
     error_reporting(E_ALL);
 
     if(!isset($_SESSION["login"])) {
-            die("<script>alert('You did not log in!');</script>");
-        }
+        die("<script>alert('You did not log in!');</script>");
+        header("Location: login.php");
+    }
 
     //$_SESSION['email']='changed'; --> changes session variable, but does it actually disrupt the users connection to the database.
     // session test statement: echo "Username2: ".$_SESSION['email']; 
