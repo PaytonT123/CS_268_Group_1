@@ -75,3 +75,21 @@ nav a:hover {
     background-color: goldenrod;
     color: white;
 }
+
+#homeimg img{
+    height: 100%;
+    width: 100%;
+    filter:blur(7px)
+}
+.call-button{
+    display: block;
+    width: auto;
+    padding: 12px 18px;
+    border: 2px solid goldenrod;
+    border-radius: 20px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
