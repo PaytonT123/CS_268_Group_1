@@ -1,9 +1,16 @@
 #dashboard_grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    grid-template-rows: 80px auto auto; 
     grid-gap: 20px;
     background-color: white;
     padding: 10px; 
+}
+#dashboard_grid h1 {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  margin: 0px;
+  height: 100px;
 }
 #dashboard_grid > div {
     background-color: blanchedalmond;
