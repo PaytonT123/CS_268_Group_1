@@ -68,59 +68,26 @@
         </header>
 
         <section class="appointment-list" aria-label="Appointment history">
-
+            <?php
+                foreach ($appointment_info as $appointment) {
+                    echo '<article class="appointment-card">';
+                    echo '<div class="appointment-details">';
+                    echo '<h3>' . htmlspecialchars($appointment['appointment_type']) . '</h3>';
+                    echo '<p><strong>Date: </strong>' . htmlspecialchars($appointment['appointment_date']) . '</p>';
+                    echo '<p><strong>Time: </strong>' . htmlspecialchars($appointment['appointment_start']) . '</p>';
+                    echo '<p><strong>Duration: </strong>' . htmlspecialchars($appointment['appointment_duration']) . ' minutes</p>';
+                    echo '</div>';
+                    echo '<span class="appointment-status">Completed</span>';
+                    echo '</article>';
+                }
+            ?>
         </section>
 
-    </main>
-</body>
-
-<?php
-    foreach ($appointment_info as $appointment) {
-        echo '<article class="appointment-card">';
-        echo '<div class="appointment-details">';
-        echo '<h3>' . htmlspecialchars($appointment['appointment_type']) . '</h3>';
-        echo '<p><strong>Date: </strong>' . htmlspecialchars($appointment['appointment_date']) . '</p>';
-        echo '<p><strong>Time: </strong>' . htmlspecialchars($appointment['appointment_start']) . '</p>';
-        echo '<p><strong>Duration: </strong>' . htmlspecialchars($appointment['appointment_duration']) . ' minutes</p>';
-        echo '</div>';
-        echo '<span class="appointment-status">Completed</span>';
-        echo '</article>';
-    }
-?>
-
-<script>
-
-</script>
-
-<body>
-    <main>
         <div class="page-links">
                 <a class="page-button secondary-button" href="userdashboard.html">Back to Dashboard</a>
                 <a class="page-button" href="projecthome.html">Back to Home</a>
         </div>
+
     </main>
 </body>
-
 </html>
-
-
-<!-- These are sample entries for the page layout. Replace them with real appointment details.
-            <article class="appointment-card">
-                <div class="appointment-details">
-                    <h3>Goal-Setting Session</h3>
-                    <p><strong>Date:</strong> September 30, 2026</p>
-                    <p><strong>Time:</strong> 1:30 PM</p>
-                    <p><strong>Coach:</strong> DKT Empowerment Solutions</p>
-                </div>
-                <span class="appointment-status">Completed</span>
-            </article>
-
-            <article class="appointment-card">
-                <div class="appointment-details">
-                    <h3>Follow-Up Coaching Session</h3>
-                    <p><strong>Date:</strong> September 16, 2026</p>
-                    <p><strong>Time:</strong> 11:00 AM</p>
-                    <p><strong>Coach:</strong> DKT Empowerment Solutions</p>
-                </div>
-                <span class="appointment-status">Completed</span>
-            </article> -->
