@@ -8,6 +8,7 @@ body {
 #additionalResources_grid {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 80px auto auto;
     gap: 20px;
     background-color: aliceblue;
     padding: 20px;
@@ -18,7 +19,6 @@ body {
     text-align: center;
     color: darkgoldenrod;
     font-size: 32px;
-    /* margin-bottom: 10px; */
 }
 
 .card {
