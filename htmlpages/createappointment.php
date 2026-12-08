@@ -1,7 +1,5 @@
-<html lang="en">
+<html>
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Create Appointment | DKT Empowerment Solutions</title>
     <link rel="stylesheet" href="../css/createappointment.css">
 </head>
@@ -69,7 +67,6 @@
     }
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        // SQL query 1 - client ID access --> session test!
         $sql = $conn->prepare("SELECT client_id FROM client_accounts WHERE email = ?");
         $sql->bind_param("s", $_SESSION['email']);
         $sql->execute();
@@ -85,7 +82,6 @@
         $end = $start->modify("+{$duration} minutes");
         $end_time = $end->format('H:i:s'); 
 
-        // $result = create_appointment($_SESSION['client_id'], $type_of, $date, $start_time, $duration);
         $sql = $conn->prepare('INSERT INTO appointments (client_id, appointment_type, appointment_date, appointment_duration, appointment_start, appointment_end) VALUES (?, ?, ?, ?, ?, ?)');
         $sql->bind_param("ississ", $_SESSION['client_id'], $type_of, $date, $duration, $start_time, $end_time);
         $result = $sql->execute();

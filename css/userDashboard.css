@@ -68,15 +68,15 @@ a p{
 }
 
 .btn-card {
-    display: inline-block; /* Allows padding, width, and height like a button */
-    text-decoration: none; /* Removes the default link underline */
+    display: inline-block;
+    text-decoration: none;
     padding: 16px 24px;
     border-radius: 6px;
     text-align: center;
 }
 
 .btn-title {
-    display: block; /* Forces onto its own line like an h2 */
+    display: block;
     font-size: 30px;
     font-weight: bold;
     margin: 6px;
@@ -84,7 +84,7 @@ a p{
 }
 
 .btn-desc {
-    display: block; /* Forces onto its own line like a p */
+    display: block;
     font-size: 20px;
     color: inherit;
 }

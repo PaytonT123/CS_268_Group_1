@@ -1,5 +1,4 @@
 <?php
-    // session set-up
     session_start();
 
     ini_set('display_errors', 1);
@@ -24,9 +23,7 @@
 
 
 
-    // SQL query 1 - client ID access --> session test!
     $sql = $conn->prepare("SELECT client_id FROM client_accounts WHERE email = ?");
-    // "i" stands for integer; use "s" if your session value is a string
     $sql->bind_param("s", $_SESSION['email']);
     $sql->execute();
     $result = $sql->get_result();
@@ -35,7 +32,6 @@
 
 
 
-    // SQL query 2 - appointment info access
     $sql = $conn->prepare('SELECT appointment_type, appointment_date, appointment_duration, appointment_start FROM appointments WHERE client_id = ?');
     $sql->bind_param("i", $_SESSION['client_id']);
     $sql->execute();
@@ -53,9 +49,8 @@
 
 ?>
 
-<html lang="en">
+<html>
 <head>
-    <meta charset="utf-8">
     <title>Previous Appointments | DKT Empowerment Solutions</title>
     <link rel="stylesheet" href="../css/previousappointments.css">
 </head>
